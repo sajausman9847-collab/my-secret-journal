@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saja's Secret Journal 🌸</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Patrick+Hand&family=Poppins:wght@300;400;600&family=Quicksand:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div id="ambient-container"></div>
+
+    <!-- 🔒 PASSWORD LOCK SCREEN OVERLAY -->
+    <div id="lock-screen" class="lock-overlay">
+        <div class="lock-box">
+            <h2>🔒 Saja's Private Diary</h2>
+            <p>Enter password to unlock your secrets...</p>
+            <input type="password" id="diary-password" placeholder="Password...">
+            <button id="unlock-btn">Unlock 🌸</button>
+            <p id="lock-error" class="error-msg"></p>
+        </div>
+    </div>
+
+    <!-- Navigation Arrows -->
+    <div class="nav-arrows" id="nav-arrows">
+        <button id="prev-btn" class="nav-btn">◁ Back</button>
+        <span id="page-number-display">Cover</span>
+        <button id="next-btn" class="nav-btn">Next ▷</button>
+    </div>
+
+    <main class="desk-environment">
+        <div id="journal-book" class="book closed">
+            
+            <!-- 📚 THE BOOK COVER -->
+            <div class="book-cover" id="cover">
+                <div class="cover-content">
+                    <h1>My Secret Journal</h1>
+                    <p class="sparkle-text">✨ Saja's Little World ✨</p>
+                    <button id="open-btn">Open My Journal 🌸</button>
+                </div>
+            </div>
+
+            <!-- 📖 INSIDE PAGES CONTAINER -->
+            <div class="book-pages">
+                
+                <!-- SPREAD 1: Welcome & About Me -->
+                <div class="page-spread active" id="spread-1">
+                    <div class="page left-page lined-paper">
+                        <h2>Hi there! 🌷</h2>
+                        <div class="journal-entry-area" id="write-welcome" contenteditable="true">
+                            Welcome to my little corner of the internet. I'm Saja. Thanks for visiting my world! Click anywhere on this page to rewrite or add your custom introduction messages... ✨
+                        </div>
+                        <div class="bunny-doodle">🐰 <span class="wave">👋</span></div>
+                        <div class="page-quote">"Embrace your own beautiful journey." 🌸</div>
+                    </div>
+                    <div class="page right-page lined-paper">
+                        <h3>About Me 🌼</h3>
+                        <div class="scrapbook-item sticky-note" contenteditable="true">
+                            <h4>The Basics 🌸</h4>
+                            <p><strong>Name:</strong> Saja</p>
+                            <p><strong>Zodiac:</strong> Sagittarius 🏹</p>
+                            <p><strong>Current Mood:</strong> Happy 😊</p>
+                            <p><strong>Listening to:</strong> Lo-fi Beats 🎧</p>
+                        </div>
+                        <div class="page-quote">"Be proud of how far you have come." ✨</div>
+                    </div>
+                </div>
+
+                <!-- SPREAD 2: Memory Box & Coding Corner -->
+                <div class="page-spread" id="spread-2">
+                    <div class="page left-page box-bg lined-paper">
+                        <h3>Memory Box 📸</h3>
+                        <div class="journal-entry-area" id="write-memory-text" contenteditable="true">
+                            (Type notes about your favorite memories here...)
+                        </div>
+                        <div class="polaroid-container">
+                            <div class="polaroid" onclick="this.classList.toggle('flipped')">
+                                <div class="polaroid-front">📁 College Life</div>
+                                <div class="polaroid-back">Studying hard and making great friends! 🌸</div>
+                            </div>
+                            <div class="polaroid" onclick="this.classList.toggle('flipped')">
+                                <div class="polaroid-front">💼 Internship</div>
+                                <div class="polaroid-back">Gaining real experience and writing code! 💻</div>
+                            </div>
+                        </div>
+                        <div class="page-quote">"Collect moments, not things." 📷</div>
+                    </div>
+                    <div class="page right-page lined-paper">
+                        <h3>Coding Corner 💻</h3>
+                        <div class="laptop-screen">
+                            <p id="laptop-text">// Click a note to run project</p>
+                        </div>
+                        <div class="tech-notes">
+                            <span class="tape-note text-html" onclick="runProject('HTML Project loaded!')">HTML</span>
+                            <span class="tape-note text-css" onclick="runProject('CSS Art loaded!')">CSS</span>
+                            <span class="tape-note text-js" onclick="runProject('JS Game active!')">JavaScript</span>
+                            <span class="tape-note text-react" onclick="runProject('React App running! 🚀')">React</span>
+                        </div>
+                        <div class="journal-entry-area" id="write-coding-notes" contenteditable="true" style="margin-top: 20px;">
+                            // Write down code ideas or links to your favorite github projects right here...
+                        </div>
+                        <div class="page-quote">"Talk is cheap. Show me the code." ⚡</div>
+                    </div>
+                </div>
+
+                <!-- SPREAD 3: Dream Page & Letters -->
+                <div class="page-spread" id="spread-3">
+                    <div class="page left-page dark-sky lined-paper" style="background-image: linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px);">
+                        <h3 style="color: #fff;">Dream Page 🌙</h3>
+                        <div class="starry-sky">
+                            <div class="star" onclick="alert('⭐ Dream: Become a Full Stack Developer!')">✨</div>
+                            <div class="star" onclick="alert('⭐ Dream: Learn Artificial Intelligence!')">✨</div>
+                            <div class="star" onclick="alert('⭐ Dream: Build useful apps that help people!')">✨</div>
+                            <div class="star" onclick="alert('⭐ Dream: Travel the world!')">✨</div>
+                        </div>
+                        <div class="journal-entry-area" id="write-dreams" contenteditable="true" style="color: #fffdf9; margin-top: 30px;">
+                            Write your infinite dreams, future visual goals, or wishlists under these blinking stars...
+                        </div>
+                        <div class="page-quote" style="color: #bae1ff;">"The future belongs to those who believe in their dreams." 🌌</div>
+                    </div>
+                    <div class="page right-page lined-paper">
+                        <h3>Letters 💌</h3>
+                        <div class="envelopes">
+                            <div class="envelope" onclick="alert('✉️ Letter to Future Me: Remember why you started. Keep coding and growing!')">💌 Future Me</div>
+                            <div class="envelope" onclick="alert('✉️ Thank You Note: Grateful for family, good friends, and cozy days.')">💌 Thank You</div>
+                        </div>
+                        <div class="journal-entry-area" id="write-letters-notes" contenteditable="true" style="margin-top: 20px;">
+                            Draft short reminder messages or key diary items right on this envelope board...
+                        </div>
+                        <div class="page-quote">"Write your burdens down, then set them free." 🕊️</div>
+                    </div>
+                </div>
+
+                <!-- SPREAD 4: Diary Page 1 & 2 -->
+                <div class="page-spread" id="spread-4">
+                    <div class="page left-page lined-paper">
+                        <h3>Diary Page 1 📝</h3>
+                        <div class="photo-uploader-tool">
+                            <input type="file" id="img-input-1" accept="image/*" class="img-picker" onchange="uploadImage(event, 'img-view-1')">
+                            <label for="img-input-1">🖼️ Drop Image Here</label>
+                        </div>
+                        <div id="img-view-1" class="uploaded-photo-frame"></div>
+                        <div class="journal-entry-area" id="diary-p1" contenteditable="true">Start typing your personal thoughts here...</div>
+                        <div class="page-quote">"Every day is a fresh new page." 🌿</div>
+                    </div>
+                    <div class="page right-page lined-paper">
+                        <h3>Diary Page 2 📝</h3>
+                        <div class="photo-uploader-tool"><input type="file" id="img-input-2" accept="image/*" class="img-picker" onchange="uploadImage(event, 'img-view-2')"><label for="img-input-2">🖼️ Drop Image Here</label></div>
+                        <div id="img-view-2" class="uploaded-photo-frame"></div>
+                        <div class="journal-entry-area" id="diary-p2" contenteditable="true">...</div>
+                        <div class="page-quote">"Fill your day with tiny sparks of joy." ✨</div>
+                    </div>
+                </div>
+
+                <!-- SPREAD 5: Diary Page 3 & 4 -->
+                <div class="page-spread" id="spread-5">
+                    <div class="page left-page lined-paper">
+                        <h3>Diary Page 3 📝</h3>
+                        <div class="photo-uploader-tool"><input type="file" id="img-input-3" accept="image/*" class="img-picker" onchange="uploadImage(event, 'img-view-3')"><label for="img-input-3">🖼️ Drop Image Here</label></div>
+                        <div id="img-view-3" class="uploaded-photo-frame"></div>
+                        <div class="journal-entry-area" id="diary-p3" contenteditable="true">...</div>
+                        <div class="page-quote">"Do things at your own beautiful pace." 🐌</div>
+                    </div>
+                    <div class="page right-page lined-paper">
+                        <h3>Diary Page 4 📝</h3>
+                        <div class="photo-uploader-tool"><input type="file" id="img-input-4" accept="image/*" class="img-picker" onchange="uploadImage(event, 'img-view-4')"><label for="img-input-4">🖼️ Drop Image Here</label></div>
+                        <div id="img-view-4" class="uploaded-photo-frame"></div>
+                        <div class="journal-entry-area" id="diary-p4" contenteditable="true">...</div>
+                        <div class="page-quote">"Grow beautifully, quietly, wildly." 🌷</div>
+                    </div>
+                </div>
+
+                <!-- SPREAD 6: Diary Page 5 & 6 -->
+                <div class="page-spread" id="spread-6">
+                    <div class="page left-page lined-paper">
+                        <h3>Diary Page 5 📝</h3>
+                        <div class="photo-uploader-tool"><input type="file" id="img-input-5" accept="image/*" class="img-picker" onchange="uploadImage(event, 'img-view-5')"><label for="img-input-5">🖼️ Drop Image Here</label></div>
+                        <div id="img-view-5" class="uploaded-photo-frame"></div>
+                        <div class="journal-entry-area" id="diary-p5" contenteditable="true">...</div>
+                        <div class="page-quote">"Your thoughts are a sacred workspace." ☕</div>
+                    </div>
+                    <div class="page right-page lined-paper">
+                        <h3>Diary Page 6 📝</h3>
+                        <div class="photo-uploader-tool"><input type="file" id="img-input-6" accept="image/*" class="img-picker" onchange="uploadImage(event, 'img-view-6')"><label for="img-input-6">🖼️ Drop Image Here</label></div>
+                        <div id="img-view-6" class="uploaded-photo-frame"></div>
+                        <div class="journal-entry-area" id="diary-p6" contenteditable="true">...</div>
+                        <div class="page-quote">"Clear eyes, full heart, gentle spirit." 🕊️</div>
+                    </div>
+                </div>
+
+                <!-- SPREAD 7: Diary Page 7 & 8 -->
+                <div class="page-spread" id="spread-7">
+                    <div class="page left-page lined-paper">
+                        <h3>Diary Page 7 📝</h3>
+                        <div class="photo-uploader-tool"><input type="file" id="img-input-7" accept="image/*" class="img-picker" onchange="uploadImage(event, 'img-view-7')"><label for="img-input-7">🖼️ Drop Image Here</label></div>
+                        <div id="img-view-7" class="uploaded-photo-frame"></div>
+                        <div class="journal-entry-area" id="diary-p7" contenteditable="true">...</div>
+                        <div class="page-quote">"Making mistakes is just data collection." 💻</div>
+                    </div>
+                    <div class="page right-page lined-paper">
+                        <h3>Diary Page 8 📝</h3>
+                        <div class="photo-uploader-tool"><input type="file" id="img-input-8" accept="image/*" class="img-picker" onchange="uploadImage(event, 'img-view-8')"><label for="img-input-8">🖼️ Drop Image Here</label></div>
+                        <div id="img-view-8" class="uploaded-photo-frame"></div>
+                        <div class="journal-entry-area" id="diary-p8" contenteditable="true">...</div>
+                        <div class="page-quote">"You are capable of wonderful things." 🌟</div>
+                    </div>
+                </div>
+
+                <!-- SPREAD 8: Diary Page 9 & 10 -->
+                <div class="page-spread" id="spread-8">
+                    <div class="page left-page lined-paper">
+                        <h3>Diary Page 9 📝</h3>
+                        <div class="photo-uploader-tool"><input type="file" id="img-input-9" accept="image/*" class="img-picker" onchange="uploadImage(event, 'img-view-9')"><label for="img-input-9">🖼️ Drop Image Here</label></div>
+                        <div id="img-view-9" class="uploaded-photo-frame"></div>
+                        <div class="journal-entry-area" id="diary-p9" contenteditable="true">...</div>
+                        <div class="page-quote">"Stay curious and trust the process." 🧩</div>
+                    </div>
+                    <div class="page right-page lined-paper">
+                        <h3>Diary Page 10 📝</h3>
+                        <div class="photo-uploader-tool"><input type="file" id="img-input-10" accept="image/*" class="img-picker" onchange="uploadImage(event, 'img-view-10')"><label for="img-input-10">🖼️ Drop Image Here</label></div>
+                        <div id="img-view-10" class="uploaded-photo-frame"></div>
+                        <div class="journal-entry-area" id="diary-p10" contenteditable="true">...</div>
+                        <div class="page-quote">"Endings are just beautiful setups for starters." 🌅</div>
+                    </div>
+                </div>
+
+                <!-- FINAL SPREAD: Leave a Flower Garden & Closing Cover -->
+                <div class="page-spread" id="spread-9">
+                    <div class="page left-page lined-paper">
+                        <h3>Leave a Flower 🌼</h3>
+                        <div class="garden-patch" id="garden"></div>
+                        <div class="guestbook-form">
+                            <input type="text" id="visitor-name" placeholder="Your Name...">
+                            <button id="plant-btn">Plant a Flower 🌸</button>
+                        </div>
+                        <div class="journal-entry-area" id="write-garden-notes" contenteditable="true" style="margin-top:20px; min-height:100px;">
+                            (Type secret messages or garden notes right here...)
+                        </div>
+                        <div class="page-quote">"Kindness is like flowers. It blooms everywhere." 🌻</div>
+                    </div>
+                    <div class="page right-page lined-paper">
+                        <h3>The End ✨</h3>
+                        <p style="text-align: center; margin-top: 100px; font-family: 'Caveat', cursive; font-size: 2.5rem;">
+                            Thanks for reading my little journal.<br>See you again! 🌸✨
+                        </p>
+                        <div class="journal-entry-area" id="write-closing-notes" contenteditable="true" style="margin-top: 40px; text-align: center; min-height: 100px;">
+                            (Add a closing thought...)
+                        </div>
+                        <div class="page-quote">"Thank you for exploring my corner." 🎀</div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

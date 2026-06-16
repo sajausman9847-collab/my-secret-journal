@@ -1,0 +1,353 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --pastel-pink: #ffb3ba;
+    --pastel-blue: #bae1ff;
+    --cream-bg: #fffdf9;
+    --desk-wood: #f4eae1;
+    --text-color: #4a3e3d;
+}
+
+body {
+    background-color: var(--desk-wood);
+    font-family: 'Quicksand', sans-serif;
+    color: var(--text-color);
+    overflow: hidden;
+    height: 100vh;
+}
+
+.desk-environment {
+    width: 100vw;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    background: radial-gradient(circle, rgba(255,255,255,0.6) 0%, rgba(244,234,225,1) 100%);
+}
+
+.book {
+    width: 450px;
+    height: 600px;
+    background-color: var(--pastel-pink);
+    border-radius: 12px 24px 24px 12px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    position: relative;
+}
+
+.book.open {
+    width: 900px;
+}
+
+.book-cover {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    position: absolute;
+    z-index: 10;
+    background-color: var(--pastel-pink);
+    border-radius: 12px 24px 24px 12px;
+    transition: transform 0.8s ease, opacity 0.4s ease;
+    transform-origin: left center;
+    box-shadow: 5px 0 15px rgba(0,0,0,0.1);
+}
+
+.book.open .book-cover {
+    transform: rotateY(-180deg);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.book-cover h1 {
+    font-family: 'Patrick Hand', cursive;
+    font-size: 3.5rem;
+    color: #fff;
+    text-shadow: 2px 2px 0px rgba(0,0,0,0.1);
+}
+
+#open-btn {
+    margin-top: 30px;
+    padding: 12px 28px;
+    font-family: 'Poppins', sans-serif;
+    background-color: #fff;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+    font-weight: 600;
+    color: var(--text-color);
+    transition: transform 0.2s;
+}
+
+#open-btn:hover { transform: scale(1.05); }
+
+.book-pages {
+    display: none;
+    width: 100%;
+    height: 100%;
+}
+
+.book.open .book-pages {
+    display: block;
+}
+
+.page-spread {
+    display: none;
+    width: 100%;
+    height: 100%;
+}
+
+.page-spread.active {
+    display: flex;
+}
+
+.page {
+    width: 50%;
+    height: 100%;
+    background-color: var(--cream-bg);
+    padding: 35px 35px 60px 35px; /* Added extra bottom cushion padding for fixed quotes */
+    position: relative;
+    overflow-y: auto;
+}
+
+.left-page {
+    border-radius: 12px 0 0 12px;
+    border-right: 2px solid rgba(0,0,0,0.08);
+}
+
+.right-page {
+    border-radius: 0 24px 24px 0;
+}
+
+.lined-paper {
+    background-image: linear-gradient(#e9e3d5 1px, transparent 1px);
+    background-size: 100% 28px;
+}
+
+.journal-entry-area {
+    margin-top: 15px;
+    font-family: 'Caveat', cursive;
+    font-size: 1.5rem;
+    line-height: 28px;
+    outline: none;
+    color: #333;
+}
+
+/* 🌸 SHORT CUTE QUOTES ON THE BOTTOM SIDE */
+.page-quote {
+    position: absolute;
+    bottom: 15px;
+    left: 35px;
+    right: 35px;
+    text-align: center;
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.1rem;
+    color: #8a7a78;
+    font-style: italic;
+    pointer-events: none; /* Keeps it unclickable so it doesn't mess up typing arrays */
+}
+
+.polaroid-container {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.polaroid {
+    width: 120px;
+    height: 150px;
+    background: white;
+    padding: 10px 10px 30px 10px;
+    box-shadow: 3px 3px 10px rgba(0,0,0,0.08);
+    transform: rotate(-3deg);
+    cursor: pointer;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.4s;
+}
+
+.polaroid-front, .polaroid-back {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    padding: 10px;
+    backface-visibility: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+.polaroid-back {
+    background: #fffdf0;
+    transform: rotateY(180deg);
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1rem;
+}
+
+.polaroid.flipped {
+    transform: rotateY(180deg) scale(1.05);
+}
+
+.laptop-screen {
+    background-color: #2b2b2b;
+    border: 8px solid #dcdcdc;
+    border-radius: 6px;
+    height: 110px;
+    margin-top: 15px;
+    padding: 15px;
+    color: #a9ffb4;
+    font-family: monospace;
+    font-size: 0.8rem;
+}
+
+.tech-notes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.tape-note {
+    padding: 4px 12px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.05);
+    transform: rotate(2deg);
+    font-size: 0.8rem;
+}
+.text-html { background: #ffccd5; }
+.text-css { background: #bae1ff; }
+.text-js { background: #e8ffdb; }
+.text-react { background: #fffecb; }
+
+.dark-sky {
+    background: linear-gradient(180deg, #1a1c2e 0%, #393e63 100%) !important;
+}
+
+.starry-sky {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 20px;
+}
+
+.star {
+    font-size: 2rem;
+    cursor: pointer;
+    transition: transform 0.2s;
+    animation: pulse 2s infinite alternate;
+}
+.star:hover { transform: scale(1.3); }
+
+@keyframes pulse { 0% { opacity: 0.5; } 100% { opacity: 1; } }
+
+.envelopes {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.envelope {
+    background: #fcf6eb;
+    border: 1px dashed var(--pastel-pink);
+    padding: 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    box-shadow: 2px 2px 6px rgba(0,0,0,0.03);
+    font-family: 'Patrick Hand', cursive;
+    font-size: 1.1rem;
+}
+
+.garden-patch {
+    height: 120px;
+    border-bottom: 3px dashed #d0c3b5;
+    margin-bottom: 15px;
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    padding-bottom: 5px;
+    overflow-x: auto;
+}
+
+.flower-sprout {
+    font-size: 1.8rem;
+    animation: growUp 0.5s ease-out forwards;
+}
+
+@keyframes growUp { 0% { transform: scale(0); } 100% { transform: scale(1); } }
+
+.guestbook-form input {
+    padding: 8px 12px;
+    border: 1px solid #ddd;
+    border-radius: 15px;
+    outline: none;
+}
+
+#plant-btn {
+    padding: 8px 15px;
+    background: var(--pastel-pink);
+    border: none;
+    color: white;
+    border-radius: 15px;
+    cursor: pointer;
+}
+
+.lock-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background-color: rgba(74, 62, 61, 0.95);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.lock-overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+    transform: scale(1.1);
+}
+
+.lock-box {
+    background: #fffdf9;
+    padding: 40px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    border: 3px solid var(--pastel-pink);
+}
+
+.lock-box h2 { font-family: 'Patrick Hand', cursive; margin-bottom: 10px; }
+.lock-box input { display: block; margin: 20px auto; padding: 10px 15px; border: 2px solid #ddd; border-radius: 20px; text-align: center; outline: none; font-size: 1rem; }
+.lock-box button { padding: 8px 25px; background: var(--pastel-pink); color: white; border: none; border-radius: 20px; cursor: pointer; font-weight: bold; }
+.error-msg { color: #ff6b6b; font-size: 0.85rem; margin-top: 10px; height: 15px; }
+
+.photo-uploader-tool { margin-bottom: 10px; }
+.img-picker { display: none; }
+.photo-uploader-tool label { display: inline-block; padding: 4px 10px; background: #eaeaea; border-radius: 10px; font-size: 0.75rem; cursor: pointer; }
+
+.uploaded-photo-frame img {
+    max-width: 100%; max-height: 140px; display: block; margin: 10px auto; border: 6px solid #fff; box-shadow: 2px 2px 8px rgba(0,0,0,0.1); transform: rotate(-1deg);
+}
+
+.nav-arrows {
+    display: none; position: absolute; top: 5%; width: 940px; justify-content: space-between; z-index: 20; pointer-events: none;
+}
+.nav-btn { background: white; border: none; padding: 10px 20px; border-radius: 20px; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.1); pointer-events: auto; font-family: 'Poppins', sans-serif; font-weight: 600; }
+#page-number-display { background: white; padding: 2px 10px; border-radius: 10px; font-size: 0.8rem; font-weight: bold; }
+
+.sticky-note { background-color: #ffffd1; padding: 15px; transform: rotate(-1.5deg); box-shadow: 3px 3px 12px rgba(0,0,0,0.05); font-family: 'Patrick Hand', cursive; outline: none; }
+.bunny-doodle { font-size: 3rem; margin-top: 15px; text-align: center; }
+.wave { display: inline-block; animation: waveHand 2s infinite; }
+@keyframes waveHand { 0%, 100% { transform: rotate(0deg); } 50% { transform: rotate(15deg); } }
